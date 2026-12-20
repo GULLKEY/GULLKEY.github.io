@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat Odyssey — 개인정보처리방침 / Privacy Policy</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Noto Sans KR", sans-serif; line-height: 1.7;
+         max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 2em; border-top: 1px solid #eee; padding-top: 1em; }
+  .lang-note { color: #666; font-size: 0.9rem; } code { background: #f3f3f3; padding: 1px 5px; border-radius: 4px; }
+  hr { margin: 3em 0; border: none; border-top: 2px solid #eee; }
+  a { color: #6a1bb0; }
+</style>
+</head>
+<body>
+
+<!-- 고칠 때: 발효일을 바꾸고(한국어 · 영어 두 곳), Firestore 저장 지역(아래 3)이 Firebase 콘솔의 설정과 같은지 본다.
+     게임이 켤 때 이 방침에 동의를 받으므로, 게임(beat_crash_rpg_clean.html)의 «동의» 스크립트에 적힌 DOCS.privacy 도
+     같은 날짜로 바꾼다 — 그래야 이미 동의한 사람에게 바뀐 방침을 다시 묻는다(tools/fishtest/launch.mjs 가 본다). -->
+
+<h1>개인정보처리방침 (Privacy Policy)</h1>
+<p class="lang-note">English version below. · 발효일(Effective date): <strong>2026-12-20</strong> · 문의: <strong>gullkeygames@gmail.com</strong></p>
+
+<h2>1. 개요</h2>
+<p>본 방침은 <strong>GULLKEY GAMES</strong>(이하 "당사")가 만든 모바일 리듬 게임 <strong>Beat Odyssey</strong>(이하 "본 앱")의 개인정보 처리에 관한 것입니다.
+본 앱은 회원가입 없이 <strong>게스트</strong>로 이용할 수 있으며, 이때 게임 진행 데이터(점수·코인·해금·설정 등)는 <strong>이용자 기기 내부에만 저장</strong>됩니다.
+원하는 이용자만 <strong>Google 계정으로 로그인</strong>해 게임 기록을 클라우드(Google Firebase)에 백업하고 다른 기기에서 이어서 할 수 있습니다(선택).</p>
+
+<h2>2. 수집·이용하는 정보</h2>
+<ul>
+  <li><strong>게임 데이터(로컬 저장)</strong>: 점수, 코인, 보유/장착 스킨, 스토리 진행, 설정 값. 게스트로 이용하면 기기에만 저장되며 서버로 보내지 않습니다.</li>
+  <li><strong>동의 기록(로컬 저장)</strong>: 이용약관과 본 방침에 동의한 날짜, 동의한 문서의 발효일, «만 14세 이상» 을 확인한 날짜. 기기에만 저장되며 서버로 보내지 않습니다.</li>
+  <li><strong>Google 로그인(선택 · 만 14세 이상)</strong>: 로그인하면 <strong>Google Firebase Authentication</strong>이 Google 계정의 <strong>이메일 주소, 이름(표시 이름), 프로필 사진 주소</strong>와
+      Firebase가 만든 <strong>사용자 ID(UID)</strong>, 가입·로그인 시각을 처리·보관합니다. 당사는 비밀번호를 받지 않습니다. 목적: 로그인과 이용자 확인.</li>
+  <li><strong>클라우드 백업(로그인한 경우)</strong>: 위 게임 데이터와 곡별 최고 기록을 하나로 묶은 백업과 저장 시각이 사용자 ID별로
+      <strong>Google Firebase(Cloud Firestore)</strong>에 저장됩니다. 로그인할 때와 곡이 끝날 때마다 갱신됩니다. 목적: 기기를 바꿔도 기록을 이어서 쓰기 위함.
+      이용자가 직접 넣은 음원 파일은 올라가지 않습니다.</li>
+  <li><strong>이용자 업로드 음원("MY MUSIC")</strong>: 이용자가 추가한 오디오 파일은 <strong>기기 내에서만</strong> 처리·재생되며 외부로 업로드되지 않습니다.</li>
+  <li><strong>광고(Google AdMob)</strong>: 광고 제공·측정을 위해 Google 및 광고 파트너가 광고 식별자, 기기·앱 정보, 대략적 위치 등을 수집·이용할 수 있습니다. 자세한 내용·옵트아웃은
+      <a href="https://policies.google.com/technologies/ads">Google 광고 정책</a> 참조.</li>
+  <li><strong>인앱결제(Google Play / Apple App Store, RevenueCat)</strong>: 결제는 각 스토어가 처리하며, 당사는 신용카드 등 결제 수단 정보를 수집·보관하지 않습니다.
+      구매 확인·복원과 받지 못한 구매의 지급을 위해 결제 처리 서비스 <strong>RevenueCat</strong>이 구매 기록(상품·거래 번호·구매 시각),
+      앱이 만든 <strong>익명 사용자 ID</strong>, 기기·앱 정보(운영체제·앱 버전·국가/통화 등)를 처리합니다. 이 정보는 이름·이메일 등 이용자를 직접 식별하는 정보와 연결되지 않습니다.</li>
+  <li><strong>구매 지급 기록(구매한 이용자)</strong>: 산 코인이 꼭 한 번만 들어가고 환불이 반영되도록, 처음 구매할 때 <strong>Google Firebase Authentication</strong>이
+      이름·이메일 없는 <strong>익명 사용자 ID(UID)</strong>를 만듭니다(게스트 포함 — Google 로그인을 하면 같은 ID 에 이어집니다). 그 ID 로 RevenueCat 의 구매를 식별하고,
+      <strong>Google Firebase(Cloud Firestore)</strong>에 지급 기록(상품·지급한 코인 수·거래 번호·구매 시각·받았는지 여부, 상품별 첫 구매 여부, 기록 패스 기간)을 저장합니다.
+      목적: 구매 지급 · 첫 구매 혜택 · 환불 처리.</li>
+  <li><strong>백업 서명 기록(백업 코드를 만들거나 클라우드에 저장하는 이용자)</strong>: 고친 백업 코드로 코인을 늘리는 것을 막으려고, 백업을 만들 때 앱이 세이브를 서버에 보내 서명을 받습니다.
+      이때 위의 익명 사용자 ID(Google 로그인을 했다면 그 ID)를 쓰고, 없으면 만듭니다. 서버는 세이브를 저장하지 않고 서명만 돌려주며,
+      <strong>Google Firebase(Cloud Firestore)</strong>에 마지막으로 서명한 때의 코인 수 · 시각 · 하루 서명 횟수와, 코인이 상한을 넘어 거절된 경우 그 기록을 남깁니다.
+      목적: 백업 위조 방지.</li>
+</ul>
+<p>당사는 분석 도구를 쓰지 않습니다. 계정은 이용자가 Google 로그인을 하거나, 인앱결제로 처음 구매하거나, 백업 코드를 처음 만들 때(익명 사용자 ID)만 만들어집니다.</p>
+
+<h2>3. 제3자 제공 / 처리 위탁 / 국외 이전</h2>
+<p>광고, 결제, 로그인·클라우드 백업 기능을 위해 다음 서비스가 관련 정보를 처리합니다:
+<a href="https://policies.google.com/privacy">Google(AdMob, Google Play)</a>,
+<a href="https://firebase.google.com/support/privacy">Google Firebase(Authentication · Cloud Firestore — 로그인·백업, 처리 위탁)</a>,
+<a href="https://www.revenuecat.com/privacy/">RevenueCat(인앱결제 확인·복원 — 처리 위탁)</a>,
+필요 시 <a href="https://www.apple.com/legal/privacy/">Apple(App Store)</a>.
+각 사의 개인정보처리방침이 적용됩니다.</p>
+<p><strong>국외 이전(Google 로그인을 한 경우)</strong>: 이전받는 자 Google LLC(미국, Firebase) · 이전 국가 미국 등 Google 데이터센터 소재국 ·
+이전 항목 위 2의 로그인 정보와 클라우드 백업 · 이전 시기와 방법 로그인할 때와 곡이 끝날 때 네트워크로 전송 ·
+목적 로그인과 기기 간 기록 이어하기 · 보유 기간 계정을 삭제할 때까지.</p>
+<p><strong>국외 이전(게스트를 포함한 모든 이용자)</strong>: 광고와 인앱결제는 로그인하지 않아도 동작하므로, 아래 정보는 게스트일 때도 국외에서 처리됩니다.</p>
+<ul>
+  <li>Google LLC(미국, AdMob) · 이전 국가 미국 등 Google 데이터센터 소재국 · 항목 광고 식별자, 기기·앱 정보, 대략적 위치, 광고 이용 기록 ·
+      시기와 방법 광고를 불러오고 보여 줄 때 네트워크로 전송 · 목적 광고 제공과 측정 · 보유 기간 Google 의 보관 정책에 따름</li>
+  <li>RevenueCat, Inc.(미국) · 이전 국가 미국 · 항목 위 2의 구매 기록, 익명 사용자 ID, 기기·앱 정보 ·
+      시기와 방법 앱을 켤 때와 구매·복원할 때 네트워크로 전송 · 목적 구매 확인·복원과 받지 못한 구매의 지급 · 보유 기간 RevenueCat 의 보관 정책에 따름</li>
+  <li>Google LLC(미국, Firebase — 구매한 이용자) · 이전 국가 미국 등 Google 데이터센터 소재국 · 항목 위 2의 익명 사용자 ID 와 구매 지급 기록 ·
+      시기와 방법 처음 구매할 때 ID 를 만들고, 구매 · 환불이 확인될 때와 앱을 켤 때 네트워크로 전송 · 목적 구매 지급 · 첫 구매 혜택 · 환불 처리 · 보유 기간 아래 5의 «구매 기록» 과 같음</li>
+  <li>Google LLC(미국, Firebase — 백업 코드를 만들거나 클라우드에 저장하는 이용자) · 이전 국가 미국 등 Google 데이터센터 소재국 · 항목 위 2의 익명 사용자 ID, 세이브(서명할 때만 보내고 저장하지 않음)와 백업 서명 기록 ·
+      시기와 방법 백업 코드를 만들 때와 클라우드에 저장할 때 네트워크로 전송 · 목적 백업 위조 방지 · 보유 기간 아래 5의 «구매 기록» 과 같음</li>
+  <li>GitHub, Inc.(미국, GitHub Pages — 공식 사이트) · 이전 국가 미국 · 항목 IP 주소와 기기·앱 정보(요청 헤더) ·
+      시기와 방법 앱을 켤 때와 다시 앞으로 가져올 때 공지 · 운영 안내 파일(news.json · ops.json)을 받으며 네트워크로 전송 ·
+      목적 공지 · 점검 안내 · 업데이트 안내 · 보유 기간 GitHub 의 보관 정책에 따름. 이 파일을 받을 때 앱은 계정 · 세이브 정보를 보내지 않습니다</li>
+</ul>
+<p>국외 이전을 원하지 않으시면 광고 개인정보 설정에서 맞춤형 광고를 끄거나 인앱결제를 하지 않을 수 있습니다. 다만 광고 요청 자체는 앱 이용에 필요해 막을 수 없습니다.</p>
+
+<h2>4. 광고 식별자 / 맞춤형 광고</h2>
+<p>기기 설정에서 광고 ID 재설정·맞춤형 광고 끄기가 가능합니다 (Android: 설정 → Google → 광고 / iOS: 설정 → 개인정보 보호 → 추적).
+유럽 · 영국 이용자에게는 광고 동의(UMP) 안내가 표시되며, 동의는 앱의 «정보 › 개인정보 › 광고 개인정보 설정» 에서 다시 고를 수 있습니다.
+iOS 에서는 앱 추적 허용 여부를 묻는 창(ATT)이 표시될 수 있으며, 허용하지 않아도 앱 이용에는 차이가 없습니다.</p>
+
+<h2>5. 아동(만 14세 미만)</h2>
+<p>본 앱은 특정 연령의 아동을 대상으로 하지 않습니다. Google 계정 로그인(계정·클라우드 백업)은 <strong>만 14세 이상</strong>만 이용할 수 있으며, 로그인하기 전에 만 14세 이상인지 확인합니다.
+당사는 만 14세 미만 아동의 계정 정보(이메일 주소 등)를 알면서 수집하지 않습니다. 만 14세 미만은 게스트로 이용할 수 있고, 이때 게임 기록은 기기에만 저장됩니다.</p>
+<p>만 14세 미만 아동이 로그인한 사실을 알게 되면 그 계정과 클라우드 백업을 지체 없이 삭제합니다. 보호자께서 그런 사실을 아시거나 아동 정보 관련 문의가 있으시면 아래 연락처로 알려 주시기 바랍니다.
+광고는 스토어 연령등급에 맞게 제공되도록 설정합니다.</p>
+
+<h2>6. 보유 기간, 데이터 삭제와 계정 삭제</h2>
+<ul>
+  <li><strong>게스트 데이터</strong>: 기기에만 저장되므로 <strong>앱 삭제 시 함께 삭제</strong>됩니다.</li>
+  <li><strong>로그인 정보와 클라우드 백업</strong>: <strong>계정을 삭제할 때까지</strong> 보관합니다. 앱의
+      <strong>설정 › 클라우드 저장 › 계정 삭제</strong>에서 언제든 바로 지울 수 있으며, 이때 클라우드 백업과 로그인 계정이 함께 삭제됩니다(기기 안의 기록은 남습니다).
+      앱을 쓸 수 없으면 <a href="https://gullkey.github.io/delete-account.html">계정 삭제 요청 페이지</a>의 안내대로 계정 이메일 주소로 요청해 주세요. 요청을 받은 날부터 <strong>10일 안에</strong> 삭제하고 알려 드립니다.
+      로그아웃만 해서는 클라우드 백업이 지워지지 않습니다.</li>
+  <li><strong>구매 기록 · 백업 서명 기록</strong>: 구매 확인·복원·환불 처리와 백업 위조 방지를 위해 스토어와 RevenueCat, Firebase(구매 지급 기록 · 백업 서명 기록)에 남습니다. 앱 삭제나 데이터 초기화로는 지워지지 않습니다
+      (그래야 지급 · 환불이 꼭 한 번만 처리됩니다). 삭제를 원하시면 아래 문의 이메일로 구매 영수증의 주문 번호와 함께 알려 주세요. Google 로그인 계정을 삭제하면 그 계정의 지급 기록과 백업 서명 기록도 함께 지웁니다.</li>
+</ul>
+<p>이용자는 언제든 자신의 개인정보 열람·정정·삭제·처리정지를 요구할 수 있으며, 아래 이메일로 요청하시면 지체 없이 처리합니다.</p>
+
+<h2>7. 개인정보의 파기</h2>
+<ul>
+  <li><strong>파기 사유</strong>: 계정을 삭제하거나 삭제를 요청한 때, 만 14세 미만의 로그인을 알게 된 때, 보유 기간이 끝난 때.</li>
+  <li><strong>파기 절차</strong>: 파기 사유가 생기면 지체 없이(삭제 요청은 10일 안에) 파기합니다. 법령에 따라 따로 보관해야 하는 정보는 없습니다.</li>
+  <li><strong>파기 방법</strong>: 전자 파일로만 보관하며, Firebase 에서 로그인 계정과 클라우드 백업 문서를 지워 다시 살릴 수 없게 합니다. 종이로 출력하거나 따로 사본을 두지 않습니다.
+      기기 안의 게임 데이터는 앱을 지우거나 «설정 › 데이터 초기화 › 모든 로컬 데이터 초기화» 를 하면 지워집니다.</li>
+</ul>
+
+<h2>8. 안전성 확보조치 · 자동 수집 장치</h2>
+<p>클라우드 백업은 암호화된 연결(HTTPS)로만 주고받고, 보안 규칙으로 <strong>로그인한 본인만</strong> 자신의 백업을 읽고 쓸 수 있게 합니다. 관리용 접근 권한은 개발자 계정 하나로 제한합니다.
+본 앱은 쿠키를 쓰지 않습니다. 광고 식별자는 위 4의 방법으로 재설정하거나 맞춤형 광고를 끌 수 있습니다.</p>
+
+<h2>9. 변경</h2>
+<p>본 방침은 변경될 수 있으며, 변경 시 본 페이지에 게시하고 발효일을 바꿉니다. 변경 후 본 앱을 처음 켤 때 바뀐 방침을 다시 보여 드리고 동의를 받습니다.</p>
+
+<!-- TODO(출시 전): 개인정보 보호책임자의 성명(또는 직책)과 연락처를 아래 줄에 적는다 — 한국어 · 영어 두 곳 -->
+<h2>10. 개인정보 보호책임자 · 문의</h2>
+<p>개인정보 보호책임자: <strong>GULLKEY GAMES</strong> · 이메일: <strong>gullkeygames@gmail.com</strong></p>
+
+<hr>
+
+<h1 id="en">Privacy Policy (English)</h1>
+<p class="lang-note">Effective date: <strong>2026-12-20</strong> · Contact: <strong>gullkeygames@gmail.com</strong></p>
+
+<h2>1. Overview</h2>
+<p>This policy covers <strong>Beat Odyssey</strong> ("the App"), a mobile rhythm game made by <strong>GULLKEY GAMES</strong> ("we").
+You can play as a <strong>guest</strong> without signing up; guest game data (scores, coins, unlocks, settings) is <strong>stored only on your device</strong>.
+If you choose to, you can <strong>sign in with Google</strong> to back up your progress to the cloud (Google Firebase) and continue on another device (optional).</p>
+
+<h2>2. Information we collect / use</h2>
+<ul>
+  <li><strong>Game data (local)</strong>: scores, coins, owned/equipped skins, story progress, settings — on-device only when you play as a guest.</li>
+  <li><strong>Consent record (local)</strong>: the date you agreed to the Terms of Service and this policy, the effective dates of the documents you agreed to, and the date you confirmed you are 14 or older. Stored on your device only; never sent to a server.</li>
+  <li><strong>Google sign-in (optional, age 14+)</strong>: if you sign in, <strong>Google Firebase Authentication</strong> processes and keeps your Google account's
+      <strong>email address, name (display name) and profile photo URL</strong>, a <strong>user ID (UID)</strong> created by Firebase, and sign-up/sign-in times. We never receive your password. Purpose: signing you in.</li>
+  <li><strong>Cloud backup (when signed in)</strong>: a backup of the game data above plus your best records per song, with the time it was saved, is stored per user ID in
+      <strong>Google Firebase (Cloud Firestore)</strong>. It is updated when you sign in and after each song. Purpose: keeping your progress when you change devices.
+      Audio files you add are never uploaded.</li>
+  <li><strong>User-uploaded audio ("MY MUSIC")</strong>: processed and played <strong>on your device only</strong>; never uploaded.</li>
+  <li><strong>Ads (Google AdMob)</strong>: Google and ad partners may collect advertising identifiers, device/app info, and coarse location to serve and measure ads. See
+      <a href="https://policies.google.com/technologies/ads">Google Ads policy</a>.</li>
+  <li><strong>In-app purchases (Google Play / Apple App Store, RevenueCat)</strong>: handled by the stores; we do not collect or store payment details.
+      To verify and restore purchases and to deliver purchases you did not receive, the payment service <strong>RevenueCat</strong> processes your purchase history (product, transaction number, purchase time),
+      an <strong>anonymous user ID</strong> created by the App, and device/app information (OS, app version, country/currency). It is not linked to your name, email or other direct identifiers.</li>
+  <li><strong>Purchase delivery records (players who buy)</strong>: so that coins you buy arrive exactly once and refunds are applied, <strong>Google Firebase Authentication</strong> creates an
+      <strong>anonymous user ID (UID)</strong> with no name or email when you first buy (guests included — signing in with Google later keeps the same ID). RevenueCat identifies your purchases by that ID, and
+      <strong>Google Firebase (Cloud Firestore)</strong> stores the delivery records (product, coins delivered, transaction number, purchase time, whether the App received it, first-purchase use per product, Record Pass period).
+      Purpose: delivering purchases, the first-purchase bonus and handling refunds.</li>
+  <li><strong>Backup signing records (players who make a backup code or save to the cloud)</strong>: to stop edited backup codes from adding coins, the App sends your save to our server to be signed when you make a backup.
+      It uses the anonymous user ID above (or your Google sign-in ID), creating one if needed. The server does not store the save; it only returns a signature.
+      <strong>Google Firebase (Cloud Firestore)</strong> keeps the coin count, time and daily signing count of your last signed backup, and a record if a backup was refused because the coins went over the limit.
+      Purpose: preventing backup forgery.</li>
+</ul>
+<p>We do not use analytics. An account is created only when you sign in with Google, make your first in-app purchase, or make your first backup code (anonymous user ID).</p>
+
+<h2>3. Third parties &amp; international transfer</h2>
+<p>Ads, payments, sign-in and cloud backup are processed by <a href="https://policies.google.com/privacy">Google (AdMob, Google Play)</a>,
+<a href="https://firebase.google.com/support/privacy">Google Firebase (Authentication · Cloud Firestore — sign-in and backup, as our processor)</a>,
+<a href="https://www.revenuecat.com/privacy/">RevenueCat (verifying and restoring in-app purchases, as our processor)</a>
+and, where applicable, <a href="https://www.apple.com/legal/privacy/">Apple (App Store)</a>, under their privacy policies.</p>
+<p><strong>International transfer (only if you sign in with Google)</strong>: recipient Google LLC (USA, Firebase) · countries: the USA and other countries where Google has data centers ·
+items: the sign-in information and cloud backup in section 2 · when and how: sent over the network when you sign in and after each song ·
+purpose: sign-in and carrying progress between devices · retention: until you delete your account.</p>
+<p><strong>International transfer (all players, guests included)</strong>: ads and in-app purchases work without signing in, so the information below is processed abroad even when you play as a guest.</p>
+<ul>
+  <li>Google LLC (USA, AdMob) · countries: the USA and other countries where Google has data centers · items: advertising identifiers, device/app info, coarse location, ad interaction records ·
+      when and how: sent over the network when ads are loaded and shown · purpose: serving and measuring ads · retention: under Google's retention policy</li>
+  <li>RevenueCat, Inc. (USA) · country: the USA · items: the purchase history, anonymous user ID and device/app information in section 2 ·
+      when and how: sent over the network when you start the App and when you buy or restore · purpose: verifying and restoring purchases and delivering purchases you did not receive · retention: under RevenueCat's retention policy</li>
+  <li>Google LLC (USA, Firebase — players who buy) · countries: the USA and other countries where Google has data centers · items: the anonymous user ID and purchase delivery records in section 2 ·
+      when and how: the ID is created at your first purchase; records are sent when a purchase or refund is confirmed and when you start the App · purpose: delivering purchases, the first-purchase bonus and refunds · retention: as for «Purchase records» in section 5</li>
+  <li>Google LLC (USA, Firebase — players who make a backup code or save to the cloud) · countries: the USA and other countries where Google has data centers · items: the anonymous user ID, your save (sent only to be signed, not stored) and the backup signing records in section 2 ·
+      when and how: sent over the network when you make a backup code or save to the cloud · purpose: preventing backup forgery · retention: as for «Purchase records» in section 5</li>
+  <li>GitHub, Inc. (USA, GitHub Pages — the official site) · country: the USA · items: IP address and device/app information (request headers) ·
+      when and how: sent over the network when the App starts or comes back to the foreground and fetches the news and service files (news.json, ops.json) ·
+      purpose: news, maintenance notices and update notices · retention: under GitHub's retention policy. The App sends no account or save data with these requests</li>
+</ul>
+<p>If you do not want this, you can turn off personalized ads in the ad privacy choices or not make in-app purchases. Ad requests themselves are needed to use the App and cannot be turned off.</p>
+
+<h2>4. Advertising ID / personalized ads</h2>
+<p>You can reset your advertising ID or opt out of personalized ads in device settings. Users in the EEA and UK see an ad-consent (UMP) prompt and can change their choice later under «About › Privacy › Ad privacy choices» in the App. On iOS you may be asked whether to allow tracking (ATT); declining does not change how the App works.</p>
+
+<h2>5. Children (under 14)</h2>
+<p>The App is not directed to children of a specific age. Signing in with Google (account and cloud backup) is available only to players <strong>aged 14 or older</strong>, and the App asks you to confirm this before you sign in.
+We do not knowingly collect account information (such as an email address) from children under 14. Players under 14 can play as guests; guest progress is stored only on the device.</p>
+<p>If we learn that a child under 14 has signed in, we delete that account and its cloud backup without delay. If you are a parent or guardian and believe this has happened, or have any question about a child's data, please contact us below.
+Ads are configured to match the store age rating.</p>
+
+<h2>6. Retention, data deletion &amp; account deletion</h2>
+<ul>
+  <li><strong>Guest data</strong> is stored only on your device, so <strong>uninstalling the App deletes it</strong>.</li>
+  <li><strong>Sign-in information and cloud backup</strong> are kept <strong>until you delete your account</strong>. You can delete it at any time in the App under
+      <strong>Settings › Cloud save › Delete account</strong>, which deletes the cloud backup and the sign-in account together (progress on the device stays).
+      If you can't use the App, follow the <a href="https://gullkey.github.io/delete-account.html">account deletion request page</a> and email us from the account's address. We delete it and reply <strong>within 10 days</strong> of your request.
+      Signing out alone does not delete the cloud backup.</li>
+  <li><strong>Purchase records and backup signing records</strong> stay with the store, RevenueCat and Firebase (purchase delivery records, backup signing records) to verify, restore and refund purchases and to prevent backup forgery. Uninstalling or resetting your data does not delete them
+      (that is what keeps each delivery and refund to exactly once). To have them deleted, email us below with the order number from your receipt. Deleting your Google sign-in account also deletes that account's delivery records and backup signing records.</li>
+</ul>
+<p>You may ask at any time to see, correct, delete or stop the processing of your personal information by emailing us below; we will handle it without delay.</p>
+
+<h2>7. Destruction of personal information</h2>
+<ul>
+  <li><strong>When</strong>: when you delete your account or ask us to, when we learn that a child under 14 has signed in, or when the retention period ends.</li>
+  <li><strong>Procedure</strong>: we destroy it without delay (within 10 days of a deletion request). No information has to be kept separately by law.</li>
+  <li><strong>Method</strong>: we keep electronic files only and delete the sign-in account and the cloud backup document in Firebase so they cannot be recovered. We keep no printed or separate copies.
+      Game data on your device is deleted when you uninstall the App or use «Settings › Danger zone › Reset all local data».</li>
+</ul>
+
+<h2>8. Security measures &amp; automatic collection</h2>
+<p>Cloud backups are sent only over encrypted connections (HTTPS), and security rules let <strong>only the signed-in owner</strong> read and write their own backup. Administrative access is limited to a single developer account.
+The App does not use cookies. You can reset the advertising ID or turn off personalized ads as described in section 4.</p>
+
+<h2>9. Changes</h2>
+<p>We may update this policy; changes are posted on this page with a new effective date. The App shows you the updated policy and asks for your agreement again the next time you start it.</p>
+
+<h2>10. Privacy officer &amp; contact</h2>
+<p>Privacy officer: <strong>GULLKEY GAMES</strong> · Email: <strong>gullkeygames@gmail.com</strong></p>
+
+</body>
+</html>

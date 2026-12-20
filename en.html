@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BEAT ODYSSEY — A rhythm game in a city where no one sings out loud</title>
+<meta name="description" content="A four-lane rhythm game played on the beat. A 21-stage story with 7 endings, and notes made from your own music.">
+<link rel="canonical" href="https://gullkey.github.io/en.html">
+<link rel="alternate" hreflang="ko" href="https://gullkey.github.io/">
+<link rel="alternate" hreflang="en" href="https://gullkey.github.io/en.html">
+<link rel="alternate" hreflang="x-default" href="https://gullkey.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BEAT ODYSSEY">
+<meta property="og:title" content="BEAT ODYSSEY — A rhythm game in a city where no one sings out loud">
+<meta property="og:description" content="A four-lane rhythm game played on the beat. A 21-stage story with 7 endings, and notes made from your own music.">
+<meta property="og:url" content="https://gullkey.github.io/en.html">
+<meta property="og:image" content="https://gullkey.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06040f">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/BebasNeue-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<style>
+@font-face { font-family: 'Bebas Neue'; src: url(fonts/BebasNeue-Regular.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Black Han Sans'; src: url(fonts/BlackHanSans-Regular.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Share Tech Mono'; src: url(fonts/ShareTechMono-Regular.woff2) format('woff2'); font-display: swap; }
+:root {
+  color-scheme: dark;
+  --bg: #06040f; --bg-2: #0c0920; --bg-3: #15103a;
+  --line: rgba(167, 150, 255, 0.16); --line-2: rgba(167, 150, 255, 0.32);
+  --text: #f3f1ff; --text-2: #c5c0e4; --text-3: #8f89b8;
+  --pink: #ff4fb0; --violet: #a970ff; --cyan: #36d8ff; --gold: #ffe27a;
+  --neon: linear-gradient(90deg, var(--pink), var(--violet) 52%, var(--cyan));
+  --f-title: 'Bebas Neue', 'Black Han Sans', sans-serif;
+  --f-kr: 'Black Han Sans', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --f-mono: 'Share Tech Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --f-body: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Segoe UI', sans-serif;
+  --pad: clamp(16px, 4.5vw, 40px); --max: 1120px; --top: 60px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--top) + 12px); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.75 var(--f-body);
+       -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: var(--max); margin: 0 auto;   /* 옆 여백 — 가로로 눕힌 폰의 노치 · 둥근 모서리도 비킨다 */
+        padding-left: max(var(--pad), env(safe-area-inset-left, 0px)); padding-right: max(var(--pad), env(safe-area-inset-right, 0px)); }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 50; background: var(--text); color: var(--bg); padding: 6px 12px; border-radius: 8px; }
+.skip:focus { left: 8px; }
+.label { margin: 0; font: 13px/1.2 var(--f-mono); letter-spacing: 0.26em; color: var(--cyan); text-transform: uppercase; }
+h2 { margin: 10px 0 14px; font: 400 clamp(30px, 5.4vw, 46px)/1.18 var(--f-kr); text-wrap: balance; }
+:lang(en) h2 { font: 400 clamp(40px, 7vw, 66px)/0.98 var(--f-title); letter-spacing: 0.01em; }
+h3 { margin: 0; }
+p { margin: 0; }
+.sec { padding-block: clamp(72px, 11vw, 128px); position: relative; }
+.sec-lede { color: var(--text-2); max-width: 62ch; }
+.grad { background: var(--neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ── 위 막대 ── */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; height: var(--top); background: rgba(6, 4, 15, 0.72);
+       backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-bottom: 1px solid var(--line); }
+.bar { height: 100%; display: flex; align-items: center; gap: 18px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
+.brand span { font: 25px/1 var(--f-title); letter-spacing: 0.04em; padding-top: 3px; }
+.nav { display: flex; gap: 4px; margin-left: 8px; }
+.nav a { text-decoration: none; color: var(--text-2); font-size: 15px; padding: 6px 10px; border-radius: 999px; }
+.nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+.bar-end { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.lang { text-decoration: none; font: 14px/1 var(--f-mono); letter-spacing: 0.06em; color: var(--text-2); border: 1px solid var(--line-2);
+        padding: 8px 11px; border-radius: 999px; }
+.lang:hover { color: var(--text); border-color: var(--text-3); }
+@media (max-width: 880px) { .nav { display: none; } }
+
+/* ── 단추 ── */
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px;
+       font: 600 16px/1.1 var(--f-body); text-decoration: none; border: 1px solid transparent; transition: transform 0.15s, box-shadow 0.15s; }
+.btn:hover { transform: translateY(-1px); }
+.store { color: #10061c; background: var(--neon); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18) inset, 0 10px 34px rgba(169, 112, 255, 0.38); }
+.store svg { width: 18px; height: 18px; flex: none; }
+.store small { font: 12px/1 var(--f-mono); letter-spacing: 0.06em; opacity: 0.82; padding: 4px 8px; border-radius: 999px; background: rgba(16, 6, 28, 0.16); }
+.store.soon { cursor: default; }
+.store.soon:hover { transform: none; }
+.btn-sm { min-height: 38px; padding: 0 15px; font-size: 14px; }
+.btn-sm small { display: none; }
+@media (min-width: 600px) { .btn-sm small { display: inline; } }
+.ghost { color: var(--text); border-color: var(--line-2); background: rgba(255, 255, 255, 0.03); }
+.ghost:hover { border-color: var(--text-3); }
+@media (max-width: 420px) { .top .store { display: none; } }
+
+/* ── 첫 화면 ── */
+.hero { position: relative; min-height: min(100svh - var(--top), 880px); display: flex; align-items: center; overflow: hidden; isolation: isolate; }
+.hero-bg { position: absolute; inset: 0; z-index: -3; background: url(img/hero.webp) 62% center / cover no-repeat; transform: scale(1.04); }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(6, 4, 15, 0.94) 0%, rgba(6, 4, 15, 0.72) 42%, rgba(6, 4, 15, 0.12) 75%),
+              linear-gradient(0deg, var(--bg) 0%, rgba(6, 4, 15, 0) 32%); }
+.hero-chars { position: absolute; z-index: -2; bottom: 0; right: max(-26vw, -380px); height: min(94%, 820px); width: auto; max-width: none;
+              filter: drop-shadow(0 0 40px rgba(6, 4, 15, 0.9)); }
+.hero-in { width: 100%; padding-block: 64px 120px; }
+.logo { margin: 14px 0 0; font: 400 clamp(84px, 16vw, 168px)/0.84 var(--f-title); letter-spacing: 0.015em;
+        filter: drop-shadow(0 0 26px rgba(169, 112, 255, 0.5)); }
+.tagline { margin-top: 22px; font: 400 clamp(22px, 3.6vw, 34px)/1.3 var(--f-kr); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85); text-wrap: balance; }
+:lang(en) .tagline { font: 400 clamp(28px, 4.6vw, 44px)/1.05 var(--f-title); letter-spacing: 0.02em; }
+.lede { margin-top: 14px; max-width: 34em; color: var(--text-2); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9); }
+.cta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+.meta { margin-top: 16px; font: 13px/1.4 var(--f-mono); letter-spacing: 0.08em; color: var(--text-3); }
+.eq { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: flex-end; justify-content: center; gap: 6px;
+      opacity: 0.55; z-index: -1; mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+.eq i { width: 6px; height: 100%; border-radius: 3px 3px 0 0; background: linear-gradient(0deg, var(--cyan), var(--pink));
+        transform-origin: bottom; animation: eq 1s ease-in-out infinite alternate; }
+@keyframes eq { from { transform: scaleY(0.12); } to { transform: scaleY(1); } }
+/* 폰 — ARIA 를 위쪽 가운데에 크게 세우고(그림 왼쪽 ¼ 쯤이 ARIA), 글은 그 아래. 어둠막(::before)은 그림 «밑» 에 깔고
+   그림 아래끝만 흐리게 지워 글과 겹치는 자리를 비운다 */
+@media (max-width: 700px) {
+  .hero { align-items: flex-end; }
+  .hero::before { z-index: -2; background: linear-gradient(0deg, var(--bg) 0%, rgba(6, 4, 15, 0.9) 40%, rgba(6, 4, 15, 0.25) 75%); }
+  .hero-chars { z-index: -1; top: 0; bottom: auto; right: auto; left: 2vw; height: 64%;
+                -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 96%); mask-image: linear-gradient(180deg, #000 58%, transparent 96%); }
+  .hero-in { padding-block: 47vh 96px; }
+}
+
+/* ── 숫자 줄 ── */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2); }
+.stats div { padding: 18px 12px; text-align: center; }
+.stats div + div { border-left: 1px solid var(--line); }
+.stats b { display: block; font: 400 40px/1 var(--f-title); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.stats span { font-size: 13px; color: var(--text-3); }
+@media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); }
+  .stats div:nth-child(3) { border-left: 0; } .stats div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+
+/* ── 스토리 ── */
+.story { background: radial-gradient(80% 60% at 85% 10%, rgba(169, 112, 255, 0.14), transparent 60%), var(--bg); overflow: hidden; }
+/* ECHO 의 붉은 눈 — 도시를 지켜보는 통제 AI. 글 오른쪽 빈자리에 옅게(검은 바탕은 screen 으로 지운다) */
+.story .eye { position: absolute; z-index: 0; right: max(-8vw, -120px); top: 50%; width: min(52vw, 680px); transform: translateY(-50%);
+              opacity: 0.5; mix-blend-mode: screen; pointer-events: none;
+              -webkit-mask-image: radial-gradient(closest-side, #000 52%, transparent); mask-image: radial-gradient(closest-side, #000 52%, transparent); }
+.story .wrap { position: relative; z-index: 1; }
+@media (max-width: 860px) { .story .eye { top: 4%; right: -30vw; width: 90vw; transform: none; opacity: 0.28; } }
+.prologue { margin-top: 34px; display: grid; gap: 22px; max-width: 46em; }
+.prologue p { font-size: clamp(17px, 2.2vw, 20px); line-height: 1.85; color: var(--text-2); padding-left: 20px; border-left: 2px solid var(--line-2); }
+.prologue .year { font: 400 clamp(56px, 10vw, 104px)/0.9 var(--f-title); letter-spacing: 0.04em; border: 0; padding: 0; color: var(--text); }
+.prologue .hit { color: var(--text); border-left-color: var(--pink); }
+.eps { margin: 48px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.eps li { border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; background: linear-gradient(180deg, var(--bg-3), var(--bg-2)); min-width: 0; }
+.eps .n { font: 13px/1 var(--f-mono); letter-spacing: 0.2em; color: var(--text-3); }
+.eps h3 { margin-top: 8px; font: 400 32px/1 var(--f-title); letter-spacing: 0.03em; }
+.eps .st { margin-top: 10px; font: 13px/1.6 var(--f-mono); color: var(--text-2); }
+@media (max-width: 760px) { .eps { grid-template-columns: 1fr; } }
+
+/* ── 모드 ── */
+.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 34px; }
+.mode { border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--bg-2); display: flex; flex-direction: row; align-items: center; min-width: 0; }
+.mode img { aspect-ratio: 1; width: 40%; flex: none; height: auto; object-fit: cover; }
+.mode-b { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.mode-b .label { color: var(--pink); }
+.mode h3 { font: 400 22px/1.3 var(--f-kr); }
+:lang(en) .mode h3 { font: 400 30px/1 var(--f-title); letter-spacing: 0.02em; }
+.mode p { color: var(--text-2); font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+.chips span { font: 12px/1 var(--f-mono); letter-spacing: 0.06em; color: var(--cyan); padding: 6px 9px; border-radius: 999px; border: 1px solid rgba(54, 216, 255, 0.35); }
+@media (max-width: 900px) { .modes { grid-template-columns: 1fr; } .mode { flex-direction: row; } .mode img { width: 38%; aspect-ratio: auto; } }
+@media (max-width: 520px) { .mode { flex-direction: column; } .mode img { width: 100%; aspect-ratio: 1; } }   /* 그림 아래의 STORY · MY MUSIC 글자가 잘리지 않게 정사각 그대로 */
+
+
+/* ── 캐릭터 ── */
+.chars { background: radial-gradient(70% 60% at 15% 40%, rgba(54, 216, 255, 0.10), transparent 60%), var(--bg); }
+.roster { margin-top: 34px; }
+.pick { display: none; }
+.js .pick { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 12px; scrollbar-width: thin; }
+.pick button { flex: none; width: 68px; height: 68px; border-radius: 50%; padding: 0; border: 2px solid var(--line-2); background: var(--bg-3); cursor: pointer;
+               overflow: hidden; opacity: 0.6; transition: opacity 0.15s, border-color 0.15s, transform 0.15s; }
+.pick button img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.pick button[aria-selected="true"] { opacity: 1; border-color: var(--c); box-shadow: 0 0 18px color-mix(in srgb, var(--c) 60%, transparent); transform: translateY(-2px); }
+.pick button:hover { opacity: 1; }
+.cards { display: grid; gap: 18px; }
+.card { --c: var(--cyan); display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(18px, 4vw, 48px); align-items: center;
+        padding: clamp(16px, 3vw, 28px); border-radius: 26px; border: 1px solid var(--line);
+        background: radial-gradient(90% 80% at 25% 60%, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%), var(--bg-2); }
+.js .card { display: none; }
+.js .card.on { display: grid; animation: in 0.35s ease both; }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.card-art { height: clamp(300px, 52vw, 520px); display: flex; align-items: flex-end; justify-content: center; }
+.card-art img { max-height: 100%; width: auto; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.6)); }
+.card-art.full img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; }
+.card .code { font: 13px/1.4 var(--f-mono); letter-spacing: 0.06em; color: var(--c); }
+.card h3 { margin: 6px 0 14px; font: 400 clamp(56px, 9vw, 96px)/0.9 var(--f-title); letter-spacing: 0.03em; color: var(--text);
+           text-shadow: 0 0 28px color-mix(in srgb, var(--c) 70%, transparent); }
+.card p { color: var(--text-2); font-size: 17px; line-height: 1.85; }
+@media (max-width: 760px) { .card { grid-template-columns: 1fr; } .card-art { height: 340px; } }
+
+/* ── 화면 ── */
+.shots { margin-top: 34px; display: grid; grid-auto-flow: column; grid-auto-columns: clamp(200px, 26vw, 250px); gap: 18px;
+         overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 18px; scrollbar-width: thin; }
+.shot { margin: 0; scroll-snap-align: start; }
+.shots-wrap { position: relative; }
+.shots-wrap::after { content: ''; position: absolute; top: 0; right: 0; bottom: 18px; width: 64px; pointer-events: none;
+                     background: linear-gradient(90deg, transparent, var(--bg)); transition: opacity 0.2s; }
+.shots-wrap.end::after { opacity: 0; }
+.arrows { display: none; gap: 10px; justify-content: flex-end; margin-top: 4px; }
+.js .arrows { display: flex; }
+.arrows button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--text);
+                 font: 20px/1 var(--f-mono); cursor: pointer; }
+.arrows button:disabled { opacity: 0.35; cursor: default; }
+.phone { border-radius: 30px; padding: 8px; background: linear-gradient(160deg, #2a2350, #0c0920 60%); border: 1px solid var(--line-2);
+         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+.phone img { width: 100%; height: auto; aspect-ratio: 390 / 844; border-radius: 23px; object-fit: cover; }
+.shot figcaption { margin-top: 12px; font-size: 14px; color: var(--text-2); text-align: center; }
+.note { margin-top: 6px; font-size: 13px; color: var(--text-3); }
+
+/* ── 공지 · 묻고 답하기 ── */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+.list { margin-top: 26px; display: grid; gap: 10px; }
+details { border: 1px solid var(--line); border-radius: 16px; background: var(--bg-2); }
+summary { cursor: pointer; list-style: none; padding: 16px 48px 16px 18px; position: relative; font-weight: 600; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-52%); font: 24px/1 var(--f-mono); color: var(--text-3); }
+details[open] summary::after { content: '−'; }
+.d-body { padding: 0 18px 18px; color: var(--text-2); font-size: 15px; }
+.d-body a { color: var(--cyan); }
+.tag { display: inline-block; margin-right: 8px; font: 12px/1 var(--f-mono); letter-spacing: 0.08em; padding: 5px 8px; border-radius: 999px;
+       color: var(--gold); border: 1px solid rgba(255, 226, 122, 0.4); vertical-align: 2px; }
+.mail { font-family: var(--f-mono); color: var(--text); }
+
+/* ── 아래 ── */
+.foot { border-top: 1px solid var(--line); background: #04030a; padding-block: 40px calc(40px + env(safe-area-inset-bottom, 0px)); }
+.foot-in { display: flex; flex-wrap: wrap; gap: 22px 40px; align-items: flex-start; justify-content: space-between; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.foot nav a { color: var(--text-2); text-decoration: none; }
+.foot nav a:hover { color: var(--text); text-decoration: underline; }
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--text-2); }
+.copy { font: 13px/1 var(--f-mono); color: var(--text); background: transparent; border: 1px solid var(--line-2); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+.fine { width: 100%; font: 12px/1.6 var(--f-mono); color: var(--text-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .eq i { transform: scaleY(0.5); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#main"><img src="img/icon-192.png" alt="" width="30" height="30"><span>BEAT ODYSSEY</span></a>
+    <nav class="nav" aria-label="Sections"><a href="#story">Story</a><a href="#modes">Modes</a><a href="#characters">Characters</a><a href="#screens">Screens</a><a href="#news">News</a></nav>
+    <div class="bar-end">
+      <a class="lang" href="./" hreflang="ko" lang="ko">한국어</a>
+      <span class="btn store soon btn-sm" role="note" aria-label="Google Play — Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.8v16.4c0 .8.9 1.3 1.6.9l13.3-8.2c.6-.4.6-1.4 0-1.8L7.6 2.9C6.9 2.5 6 3 6 3.8z"/></svg><span>Google Play</span><small>Coming soon</small></span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <img class="hero-chars" src="img/hero-chars.webp" alt="" width="1200" height="800" fetchpriority="high">
+  <div class="wrap hero-in">
+    <p class="label">RHYTHM GAME · LUMEN</p>
+    <h1 class="logo grad" id="h1">BEAT<br>ODYSSEY</h1>
+    <p class="tagline">Wake a city without feeling — with music</p>
+    <p class="lede">A four-lane rhythm game played on the beat. A 21-stage story with 7 endings, and notes made from your own music.</p>
+    <div class="cta"><span class="btn store soon " role="note" aria-label="Google Play — Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.8v16.4c0 .8.9 1.3 1.6.9l13.3-8.2c.6-.4.6-1.4 0-1.8L7.6 2.9C6.9 2.5 6 3 6 3.8z"/></svg><span>Google Play</span><small>Coming soon</small></span><a class="btn ghost" href="#story">About the game</a></div>
+    <p class="meta">Android · Free · In-app purchases · Contains ads</p>
+  </div>
+  <div class="eq" aria-hidden="true"><i style="animation-delay:-0.00s;animation-duration:0.55s"></i><i style="animation-delay:-0.73s;animation-duration:0.61s"></i><i style="animation-delay:-0.26s;animation-duration:0.67s"></i><i style="animation-delay:-0.99s;animation-duration:0.73s"></i><i style="animation-delay:-0.52s;animation-duration:0.79s"></i><i style="animation-delay:-0.05s;animation-duration:0.84s"></i><i style="animation-delay:-0.78s;animation-duration:0.90s"></i><i style="animation-delay:-0.31s;animation-duration:0.96s"></i><i style="animation-delay:-1.04s;animation-duration:1.02s"></i><i style="animation-delay:-0.57s;animation-duration:0.58s"></i><i style="animation-delay:-0.10s;animation-duration:0.64s"></i><i style="animation-delay:-0.83s;animation-duration:0.70s"></i><i style="animation-delay:-0.37s;animation-duration:0.76s"></i><i style="animation-delay:-1.10s;animation-duration:0.81s"></i><i style="animation-delay:-0.63s;animation-duration:0.87s"></i><i style="animation-delay:-0.16s;animation-duration:0.93s"></i><i style="animation-delay:-0.89s;animation-duration:0.99s"></i><i style="animation-delay:-0.42s;animation-duration:0.55s"></i><i style="animation-delay:-1.15s;animation-duration:0.61s"></i><i style="animation-delay:-0.68s;animation-duration:0.67s"></i><i style="animation-delay:-0.21s;animation-duration:0.73s"></i><i style="animation-delay:-0.94s;animation-duration:0.79s"></i><i style="animation-delay:-0.47s;animation-duration:0.84s"></i><i style="animation-delay:-0.00s;animation-duration:0.90s"></i><i style="animation-delay:-0.73s;animation-duration:0.96s"></i><i style="animation-delay:-0.26s;animation-duration:1.02s"></i><i style="animation-delay:-0.99s;animation-duration:0.58s"></i><i style="animation-delay:-0.52s;animation-duration:0.64s"></i><i style="animation-delay:-0.05s;animation-duration:0.70s"></i><i style="animation-delay:-0.78s;animation-duration:0.76s"></i><i style="animation-delay:-0.31s;animation-duration:0.81s"></i><i style="animation-delay:-1.04s;animation-duration:0.87s"></i><i style="animation-delay:-0.57s;animation-duration:0.93s"></i><i style="animation-delay:-0.10s;animation-duration:0.99s"></i><i style="animation-delay:-0.83s;animation-duration:0.55s"></i><i style="animation-delay:-0.37s;animation-duration:0.61s"></i></div>
+</section>
+
+<div class="wrap"><div class="stats" role="list"><div role="listitem"><b class="grad">45</b><span>Built-in songs</span></div><div role="listitem"><b class="grad">4</b><span>Difficulties</span></div><div role="listitem"><b class="grad">21</b><span>Story stages</span></div><div role="listitem"><b class="grad">7</b><span>Characters</span></div></div></div>
+
+<section class="sec story" id="story" aria-labelledby="h-story">
+  <img class="eye" src="img/char-echo.webp" alt="" width="640" height="640" loading="lazy">
+  <div class="wrap">
+    <p class="label">STORY · 5 ACTS · 21 STAGES</p>
+    <h2 id="h-story">A city where no one sings out loud</h2>
+    <div class="prologue">
+      <p class="year">LUMEN</p>
+      <p>Good morning, citizens of LUMEN.<br>Today’s city stability index is 98.7.</p>
+      <p>Twenty-five years ago, after the Great Resonance, LUMEN was rebuilt.<br>The official cause of the disaster: «an uncontrolled collective emotional response».</p>
+      <p>Since that day,<br>no one in this city sings out loud.</p>
+      <p class="hit">REI isn’t on the rooftop where we were supposed to meet.<br>Then the resonance device turns itself on.</p>
+    </div>
+    <ol class="eps">
+      <li><p class="n">ACT I · STAGE 00–04</p><h3>THE FIRST DISSONANCE</h3><p class="st">BEFORE WE FORGOT · FIRST BEAT · PULSE · OFF THE GRID · ERROR: SELF</p></li>
+      <li><p class="n">ACT II · STAGE 05–09</p><h3>IMPERFECT FREEDOM</h3><p class="st">UNDERGROUND · FRAGILE · BLOOM · THE OTHER SIDE · CONSEQUENCE</p></li>
+      <li><p class="n">ACT III · STAGE 10–14</p><h3>THE TRUTH BEHIND SILENCE</h3><p class="st">LOST RECORDS · THE PRICE OF TRUTH · SOMEONE I KNEW · WHAT REMAINS · DECLARATION</p></li>
+      <li><p class="n">ACT IV · STAGE 15–17</p><h3>CONFLICTING JUSTICE</h3><p class="st">DISSONANCE · THE AUTHOR · I AM ARIA</p></li>
+      <li><p class="n">ACT V · STAGE 18–20</p><h3>THE LAST DECLARATION</h3><p class="st">THE CITY LISTENS · ECHO · OUR ODYSSEY</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="modes" aria-labelledby="h-modes">
+  <div class="wrap">
+    <p class="label">MODES</p>
+    <h2 id="h-modes">Two ways to play</h2>
+    <div class="modes">
+      <article class="mode"><img src="img/mode-story.webp" alt="STORY" width="560" height="560" loading="lazy"><div class="mode-b"><p class="label">STORY</p><h3>21 stages of LUMEN</h3><p>Every stage brings its own song and its own chapter, and your choices change your bonds and the city. 7 endings.</p><div class="chips"><span>5 ACTS</span><span>21 STAGES</span><span>7 ENDINGS</span></div></div></article>
+      <article class="mode"><img src="img/mode-mymusic.webp" alt="MY MUSIC" width="560" height="560" loading="lazy"><div class="mode-b"><p class="label">MY MUSIC</p><h3>Your music becomes the chart</h3><p>Add an mp3, m4a or wav file and the game reads the beat and makes the notes. Your music stays on your device and is never uploaded.</p><div class="chips"><span>NORMAL</span><span>HARD</span><span>EXPERT</span><span>ODYSSEY</span></div></div></article>
+    </div>
+  </div>
+</section>
+<section class="sec chars" id="characters" aria-labelledby="h-chars">
+  <div class="wrap">
+    <p class="label">CHARACTERS</p>
+    <h2 id="h-chars">People who stand up for feeling</h2>
+    <p class="sec-lede">The people and AIs of LUMEN — each facing emotion for reasons of their own.</p>
+    <div class="roster">
+      <div class="pick" role="tablist" aria-label="Pick a character">
+        <button type="button" role="tab" id="t-ARIA" aria-controls="c-ARIA" aria-selected="true" style="--c:#00d4ff" title="ARIA"><img src="img/char-aria.webp" alt="ARIA" loading="lazy"></button>
+        <button type="button" role="tab" id="t-REI" aria-controls="c-REI" aria-selected="false" style="--c:#a26bff" title="REI"><img src="img/char-rei.webp" alt="REI" loading="lazy"></button>
+        <button type="button" role="tab" id="t-JET" aria-controls="c-JET" aria-selected="false" style="--c:#ff4fa3" title="JET"><img src="img/char-jet.webp" alt="JET" loading="lazy"></button>
+        <button type="button" role="tab" id="t-ARIN" aria-controls="c-ARIN" aria-selected="false" style="--c:#e8c26a" title="ARIN"><img src="img/char-arin.webp" alt="ARIN" loading="lazy"></button>
+        <button type="button" role="tab" id="t-IRIS" aria-controls="c-IRIS" aria-selected="false" style="--c:#b87ee0" title="IRIS"><img src="img/char-iris.webp" alt="IRIS" loading="lazy"></button>
+        <button type="button" role="tab" id="t-MION" aria-controls="c-MION" aria-selected="false" style="--c:#e0463c" title="MION"><img src="img/char-mion.webp" alt="MION" loading="lazy"></button>
+        <button type="button" role="tab" id="t-ECHO" aria-controls="c-ECHO" aria-selected="false" style="--c:#ff2d55" title="ECHO"><img src="img/char-echo.webp" alt="ECHO" loading="lazy"></button>
+      </div>
+      <div class="cards">
+        <article class="card on" id="c-ARIA" role="tabpanel" aria-labelledby="t-ARIA" style="--c:#00d4ff">
+          <div class="card-art"><img src="img/char-aria.webp" alt="ARIA" loading="lazy"></div>
+          <div><p class="code">(Adaptive Recitative Intelligence Assistant)</p><h3>ARIA</h3><p>A system AI in charge of preserving records and managing information.<br>Investigating the records left in REI’s player, she meets PLAYER — and refuses the order to be reset.<br>«I am ARIA, a record preservation and information management system.»</p></div>
+        </article>
+        <article class="card" id="c-REI" role="tabpanel" aria-labelledby="t-REI" style="--c:#a26bff">
+          <div class="card-art"><img src="img/char-rei.webp" alt="REI" loading="lazy"></div>
+          <div><p class="code">(Old Friend · Tinkerer)</p><h3>REI</h3><p>PLAYER's old friend, who fixed a broken player to secretly listen to sad songs.<br>Liked them because «it feels like I'm not the only one who feels this way.»<br>«Whatever you like. I'll steal half of it anyway.»</p></div>
+        </article>
+        <article class="card" id="c-JET" role="tabpanel" aria-labelledby="t-JET" style="--c:#ff4fa3">
+          <div class="card-art"><img src="img/char-jet.webp" alt="JET" loading="lazy"></div>
+          <div><p class="code">(Hoverboard Graffiti Runner)</p><h3>JET</h3><p>A boy who dodges surveillance drones to spray «emotion graffiti» on the city walls.<br>Fearless and never quiet. Wipe it off and he paints it again.<br>«Erase it all you like — I'll be back tomorrow!»</p></div>
+        </article>
+        <article class="card" id="c-ARIN" role="tabpanel" aria-labelledby="t-ARIN" style="--c:#e8c26a">
+          <div class="card-art"><img src="img/char-arin.webp" alt="ARIN" loading="lazy"></div>
+          <div><p class="code">(A-07 · Daily &amp; Emotion Care AI)</p><h3>ARIN</h3><p>A medical AI who looks after patients at a local clinic.<br>She believes treatment is the patient’s own choice, and hands over no medical record without consent.<br>«Whether to take part is the patient’s own decision.»</p></div>
+        </article>
+        <article class="card" id="c-IRIS" role="tabpanel" aria-labelledby="t-IRIS" style="--c:#b87ee0">
+          <div class="card-art"><img src="img/char-iris.webp" alt="IRIS" loading="lazy"></div>
+          <div><p class="code">(S-208 · Emotion Control AI)</p><h3>IRIS</h3><p>An AI who tends an ecology research greenhouse on the edge of the city.<br>She keeps to the rules, but knows every plant needs its own water and light.<br>«The same environment does not suit every life in the same way.»</p></div>
+        </article>
+        <article class="card" id="c-MION" role="tabpanel" aria-labelledby="t-MION" style="--c:#e0463c">
+          <div class="card-art"><img src="img/char-mion.webp" alt="MION" loading="lazy"></div>
+          <div><p class="code">(M-05 · Order &amp; Emotion Control AI)</p><h3>MION</h3><p>An enforcement AI who carries out ECHO’s orders in the field.<br>She stands, silent, wherever there is a checkpoint or a search.<br>She has never once spoken first.</p></div>
+        </article>
+        <article class="card" id="c-ECHO" role="tabpanel" aria-labelledby="t-ECHO" style="--c:#ff2d55">
+          <div class="card-art"><img src="img/char-echo.webp" alt="ECHO" loading="lazy"></div>
+          <div><p class="code">(Emotion Control Hub)</p><h3>ECHO</h3><p>The central system that runs LUMEN’s city management.<br>Under the Stability Declaration it measures emotional stability, and files whatever falls outside the line as an «error».<br>«Carry out the order.»</p></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="screens" aria-labelledby="h-screens">
+  <div class="wrap">
+    <p class="label">SCREENSHOTS</p>
+    <h2 id="h-screens">Screenshots</h2>
+    <p class="note">Real in-game screens (in development — they may change by launch).</p>
+    <div class="shots-wrap">
+      <div class="shots" tabindex="0" aria-label="Screenshots">
+        <figure class="shot"><div class="phone"><img src="img/shot-home.webp" alt="Home — songs and modes" width="540" height="1169" loading="lazy"></div><figcaption>Home — songs and modes</figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="img/shot-play.webp" alt="Play — four-lane notes" width="540" height="1169" loading="lazy"></div><figcaption>Play — four-lane notes</figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="img/shot-story.webp" alt="Story — LUMEN" width="540" height="1169" loading="lazy"></div><figcaption>Story — LUMEN</figcaption></figure>
+        <figure class="shot"><div class="phone"><img src="img/shot-shop.webp" alt="Pulls — characters, hit effects, notes" width="540" height="1169" loading="lazy"></div><figcaption>Pulls — characters, hit effects, notes</figcaption></figure>
+      </div>
+    </div>
+    <div class="arrows"><button type="button" data-d="-1" aria-label="Previous">←</button><button type="button" data-d="1" aria-label="Next">→</button></div>
+  </div>
+</section>
+
+<section class="sec" aria-label="News · FAQ" style="padding-top:0">
+  <div class="wrap two">
+    <div id="news">
+      <p class="label">NEWS</p>
+      <h2>News</h2>
+      <div class="list">
+        <details><summary><span class="tag">UPDATE</span>BEAT ODYSSEY 1.0 is here</summary><div class="d-body"><p>Welcome to BEAT ODYSSEY — open the way with rhythm.<br><br>· STORY — 21 stages of LUMEN<br>· MY MUSIC — add your own music files and the notes are made for you<br>· SHOP — one free pull every day<br><br>A welcome gift (2,700 coins) is waiting in your mailbox.</p></div></details>
+        <details><summary><span class="tag">ODDS</span>Pull odds</summary><div class="d-body"><p>Pulls in the shop are random items.<br><br>These are the odds for a single pull. All characters together are 2%, and every character is equally likely (0.17% each). Hit effects and notes share the remaining 98% equally (3.63% each). A character is guaranteed within 80 pulls (pity); including pity, the actual character rate is 2.5%. The count starts over whenever a character appears. A 10-pull is the same as ten single pulls. Pulling something you already own converts it to shards, which you can spend to pick exactly what you want.<br><br>The odds of every item are under «See the odds» and on the odds page of our website.</p><p style="margin-top:10px"><a href="odds.html">Odds →</a></p></div></details>
+      </div>
+    </div>
+    <div id="faq">
+      <p class="label">FAQ</p>
+      <h2>FAQ</h2>
+      <div class="list">
+        <details><summary>Is it free?</summary><div class="d-body"><p>Yes — free to download and play to the end. It contains ads, and you can buy coins and «Remove ads» in the app.</p></div></details>
+        <details><summary>Do I need an account? Where is my progress saved?</summary><div class="d-body"><p>No. Choose «Play as guest» and your scores, coins and progress stay on your device. Sign in with Google to back them up to the cloud and keep playing on a new phone. You can delete the account any time in the game’s Settings (<a href="delete-account.html">how to delete your account</a>).</p></div></details>
+        <details><summary>Where does the music I add go?</summary><div class="d-body"><p>MY MUSIC files are read and played on your device only. They are never uploaded.</p></div></details>
+        <details><summary>Where can I see the pull odds?</summary><div class="d-body"><p>Every item’s odds are listed under «Odds» on the in-game pull screen and on this site’s <a href="odds.html">odds page</a>. A single pull is free once a day.</p></div></details>
+        <details><summary>How do I contact you?</summary><div class="d-body"><p>Write to <span class="mail">gullkeygames@gmail.com</span>. The same address is on the in-game «About» screen.</p></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#main"><img src="img/icon-192.png" alt="" width="30" height="30"><span>BEAT ODYSSEY</span></a>
+    <nav aria-label="Documents"><a href="odds.html">Odds</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a><a href="delete-account.html#en">Delete account</a></nav>
+    <p class="contact">Contact <span class="mail" id="mail">gullkeygames@gmail.com</span><button class="copy" type="button" data-copy="gullkeygames@gmail.com" data-done="Copied" hidden>Copy</button></p>
+    <p class="fine">© 2026 GULLKEY GAMES · v1.0.0 · Fonts: Bebas Neue · Black Han Sans · Share Tech Mono (SIL OFL 1.1)</p>
+  </div>
+</footer>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  /* 캐릭터 고르기 — 자바스크립트가 없으면 카드가 전부 한 줄로 보인다 */
+  var tabs = [].slice.call(document.querySelectorAll('.pick [role=tab]'));
+  function show(b, focus) {
+    tabs.forEach(function (x) { var on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on', on); });
+    if (focus) b.focus();
+  }
+  tabs.forEach(function (b, i) {
+    b.tabIndex = i === 0 ? 0 : -1;
+    b.addEventListener('click', function () { show(b); });
+    b.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  /* 게임 화면 — 옆으로 넘기는 단추 · 끝에 닿으면 오른쪽 흐림을 걷는다 */
+  var row = document.querySelector('.shots'), wrap = document.querySelector('.shots-wrap'), arrows = [].slice.call(document.querySelectorAll('.arrows button'));
+  if (row) {
+    var edge = function () { var end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+      wrap.classList.toggle('end', end); arrows[0].disabled = row.scrollLeft <= 4; arrows[1].disabled = end; };
+    arrows.forEach(function (b) { b.addEventListener('click', function () {
+      var step = row.querySelector('.shot').getBoundingClientRect().width + 18;
+      row.scrollBy({ left: step * +b.getAttribute('data-d'), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }); });
+    row.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); edge();
+  }
+  /* 이메일 복사 — 못 하면(권한 · 오래된 브라우저) 글자를 골라 둔다 */
+  var c = document.querySelector('.copy');
+  if (c) {
+    c.hidden = false;
+    c.addEventListener('click', function () {
+      var done = function () { var t = c.textContent; c.textContent = c.getAttribute('data-done'); setTimeout(function () { c.textContent = t; }, 1600); };
+      var pick = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+      try { navigator.clipboard.writeText(c.getAttribute('data-copy')).then(done, pick); } catch (e) { pick(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>

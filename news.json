@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "news": [
+    {
+      "id": "n-1.0.0-launch",
+      "ver": "1.0.0",
+      "tag": "update",
+      "popup": true,
+      "title": {
+        "ko": "BEAT ODYSSEY 1.0 — 시작합니다",
+        "en": "BEAT ODYSSEY 1.0 is here"
+      },
+      "body": {
+        "ko": "리듬으로 길을 여는 BEAT ODYSSEY 에 오신 걸 환영해요.\n\n· STORY — LUMEN 의 21개 스테이지\n· MY MUSIC — 내 음악 파일을 넣으면 바로 노트가 만들어져요\n· 상점 — 날마다 무료 뽑기 1회\n\n우편함에 환영 선물(코인 {cost10})이 와 있어요.",
+        "en": "Welcome to BEAT ODYSSEY — open the way with rhythm.\n\n· STORY — 21 stages of LUMEN\n· MY MUSIC — add your own music files and the notes are made for you\n· SHOP — one free pull every day\n\nA welcome gift ({cost10} coins) is waiting in your mailbox."
+      }
+    },
+    {
+      "id": "n-1.0.0-odds",
+      "ver": "1.0.0",
+      "tag": "odds",
+      "action": "odds",
+      "title": {
+        "ko": "뽑기 확률 안내",
+        "en": "Pull odds"
+      },
+      "body": {
+        "ko": "상점의 뽑기는 확률형 아이템이에요.\n\n{oddsNote}\n\n아이템별 확률은 «확률 보기» 와 공식 사이트의 확률 안내에서 볼 수 있어요.",
+        "en": "Pulls in the shop are random items.\n\n{oddsNote}\n\nThe odds of every item are under «See the odds» and on the odds page of our website."
+      }
+    }
+  ],
+  "mail": [
+    {
+      "id": "m-welcome",
+      "days": 30,
+      "from": {
+        "ko": "BEAT ODYSSEY",
+        "en": "BEAT ODYSSEY"
+      },
+      "title": {
+        "ko": "환영 선물",
+        "en": "Welcome gift"
+      },
+      "body": {
+        "ko": "와 주셔서 고마워요. 첫 10회 뽑기에 써 보세요 — 이펙트 · 노트가 잘 나오고, 캐릭터는 {pity}회 안에 꼭 한 명 나와요.",
+        "en": "Thanks for coming. Try your first 10-pull — hit effects and notes come often, and a character is guaranteed within {pity} pulls."
+      },
+      "gifts": [
+        {
+          "k": "coins",
+          "n": 3000
+        }
+      ]
+    }
+  ]
+}

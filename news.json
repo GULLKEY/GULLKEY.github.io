@@ -11,8 +11,8 @@
         "en": "BEAT ODYSSEY 1.0 is here"
       },
       "body": {
-        "ko": "리듬으로 길을 여는 BEAT ODYSSEY 에 오신 걸 환영해요.\n\n· STORY — LUMEN 의 21개 스테이지\n· MY MUSIC — 내 음악 파일을 넣으면 바로 노트가 만들어져요\n· 상점 — 날마다 무료 뽑기 1회\n\n우편함에 환영 선물(코인 {cost10})이 와 있어요.",
-        "en": "Welcome to BEAT ODYSSEY — open the way with rhythm.\n\n· STORY — 21 stages of LUMEN\n· MY MUSIC — add your own music files and the notes are made for you\n· SHOP — one free pull every day\n\nA welcome gift ({cost10} coins) is waiting in your mailbox."
+        "ko": "리듬으로 길을 여는 BEAT ODYSSEY 에 오신 걸 환영해요.\n\n· STORY — LUMEN 의 21개 스테이지\n· MY MUSIC — 내 음악 파일을 넣으면 바로 노트가 만들어져요\n· 상점 — 날마다 무료 뽑기 1회\n\n우편함에 환영 선물(코인 {welcome})이 와 있어요.",
+        "en": "Welcome to BEAT ODYSSEY — open the way with rhythm.\n\n· STORY — 21 stages of LUMEN\n· MY MUSIC — add your own music files and the notes are made for you\n· SHOP — one free pull every day\n\nA welcome gift ({welcome} coins) is waiting in your mailbox."
       }
     },
     {

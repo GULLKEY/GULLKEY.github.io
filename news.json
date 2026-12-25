@@ -43,8 +43,8 @@
         "en": "Welcome gift"
       },
       "body": {
-        "ko": "와 주셔서 고마워요. 첫 10회 뽑기에 써 보세요 — 이펙트 · 노트가 잘 나오고, 캐릭터는 {pity}회 안에 꼭 한 명 나와요.",
-        "en": "Thanks for coming. Try your first 10-pull — hit effects and notes come often, and a character is guaranteed within {pity} pulls."
+        "ko": "BEAT ODYSSEY에 오신 것을 환영합니다!\n환영 기념으로 코인 {welcome}개를 드려요. 받은 뒤 상점에서 바로 뽑기를 해 보세요.\n\n앞으로 더 많은 리듬이 당신을 기다리고 있어요.",
+        "en": "Welcome to BEAT ODYSSEY!\nHere are {welcome} coins to celebrate. Claim them, then head to the Shop and try a pull.\n\nMany more rhythms are waiting for you."
       },
       "gifts": [
         {

@@ -43,13 +43,18 @@
         "en": "Welcome gift"
       },
       "body": {
-        "ko": "BEAT ODYSSEY에 오신 것을 환영합니다!\n환영 기념으로 코인 {welcome}개를 드려요. 받은 뒤 상점에서 바로 뽑기를 해 보세요.\n\n앞으로 더 많은 리듬이 당신을 기다리고 있어요.",
-        "en": "Welcome to BEAT ODYSSEY!\nHere are {welcome} coins to celebrate. Claim them, then head to the Shop and try a pull.\n\nMany more rhythms are waiting for you."
+        "ko": "BEAT ODYSSEY에 오신 것을 환영합니다!\n환영 기념으로 코인 {welcome}개와 따뜻한 코코아 1잔을 드려요. 코인으로는 상점에서 뽑기를, 코코아는 보관함에서 캐릭터에게 선물해 보세요.\n\n앞으로 더 많은 리듬이 당신을 기다리고 있어요.",
+        "en": "Welcome to BEAT ODYSSEY!\nHere are {welcome} coins and a cup of warm cocoa to celebrate. Try a pull in the Shop, and give the cocoa to a character in your Collection.\n\nMany more rhythms are waiting for you."
       },
       "gifts": [
         {
           "k": "coins",
           "n": 3000
+        },
+        {
+          "k": "gift",
+          "id": "cocoa",
+          "n": 1
         }
       ]
     }

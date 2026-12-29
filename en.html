@@ -231,6 +231,12 @@ summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transf
 details[open] summary::after { content: '−'; }
 .d-body { padding: 0 18px 18px; color: var(--text-2); font-size: 15px; }
 .d-body a { color: var(--cyan); }
+.stack { display: grid; gap: 72px; }
+.faq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; align-items: start; margin-top: 28px; }
+.faq-g { display: grid; gap: 12px; min-width: 0; }
+.faq-h { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--text-2); }
+@media (max-width: 900px) { .faq { grid-template-columns: 1fr; } }
+.faq-more { margin: 20px 0 0; color: var(--text-2); font-size: 15px; }
 .tag { display: inline-block; margin-right: 8px; font: 12px/1 var(--f-mono); letter-spacing: 0.08em; padding: 5px 8px; border-radius: 999px;
        color: var(--gold); border: 1px solid rgba(255, 226, 122, 0.4); vertical-align: 2px; }
 .mail { font-family: var(--f-mono); color: var(--text); }
@@ -380,7 +386,7 @@ details[open] summary::after { content: '−'; }
 </section>
 
 <section class="sec" aria-label="News · FAQ" style="padding-top:0">
-  <div class="wrap two">
+  <div class="wrap stack">
     <div id="news">
       <p class="label">NEWS</p>
       <h2>News</h2>
@@ -392,13 +398,24 @@ details[open] summary::after { content: '−'; }
     <div id="faq">
       <p class="label">FAQ</p>
       <h2>FAQ</h2>
-      <div class="list">
-        <details><summary>Is it free?</summary><div class="d-body"><p>Yes — free to download and play to the end. It contains ads, and you can buy coins and «Remove ads» in the app.</p></div></details>
-        <details><summary>Do I need an account? Where is my progress saved?</summary><div class="d-body"><p>No. Choose «Play as guest» and your scores, coins and progress stay on your device. Sign in with Google to back them up to the cloud and keep playing on a new phone. You can delete the account any time in the game’s Settings (<a href="delete-account.html">how to delete your account</a>).</p></div></details>
-        <details><summary>Where does the music I add go?</summary><div class="d-body"><p>MY MUSIC files are read and played on your device only. They are never uploaded.</p></div></details>
-        <details><summary>Where can I see the pull odds?</summary><div class="d-body"><p>Every item’s odds are listed under «Odds» on the in-game pull screen and on this site’s <a href="odds.html">odds page</a>. A single pull is free once a day.</p></div></details>
-        <details><summary>How do I contact you?</summary><div class="d-body"><p>Write to <span class="mail">gullkeygames@gmail.com</span>. The same address is on the in-game «About» screen.</p></div></details>
+      <div class="faq">
+        <div class="faq-g"><h3 class="faq-h">Getting started</h3>
+        <details><summary>When is it out? Is there an iPhone version?</summary><div class="d-body"><p>We are getting ready for Google Play. The date will be posted in News on this site. Only Android is planned for now.</p></div></details>
+        <details><summary>Is it free?</summary><div class="d-body"><p>Yes. It is free to download and you can finish the story for free. It contains ads, and you can buy coins, a Record Pass and ad removal in the app.</p></div></details>
+        <details><summary>How old do I have to be?</summary><div class="d-body"><p>12 or older. Players under 14 can play as a guest and will not see ads or purchases.</p></div></details>
+        <details><summary>Can I play offline?</summary><div class="d-body"><p>Yes. The built-in songs and the story are installed with the game. You need a connection for Google sign-in, cloud saves, ads and purchases.</p></div></details></div>
+        <div class="faq-g"><h3 class="faq-h">Playing</h3>
+        <details><summary>I have never played a rhythm game. Is that OK?</summary><div class="d-body"><p>Yes. Nyanpa teaches you the basics the first time you play. There are four difficulties starting from NORMAL, and you can change the note speed.</p></div></details>
+        <details><summary>The notes do not match the music</summary><div class="d-body"><p>Bluetooth earphones can play sound late. Use the timing test in Settings to adjust the sync, and do it again if you change earphones.</p></div></details>
+        <details><summary>How do I unlock a song?</summary><div class="d-body"><p>Songs from the story unlock when you finish their stage. Any score is fine, and you can listen to them before that. With a Record Pass you can play them right away.</p></div></details>
+        <details><summary>Where does the music I add go?</summary><div class="d-body"><p>It is read and played on your device only and never uploaded. You can add music files such as mp3, m4a and wav.</p></div></details></div>
+        <div class="faq-g"><h3 class="faq-h">Progress and purchases</h3>
+        <details><summary>Can I keep my progress on a new phone?</summary><div class="d-body"><p>Sign in with Google and your progress is saved to the cloud, so you can continue on a new phone. Guest progress stays on the device and is lost if you delete the app. Music files you added need to be added again.</p></div></details>
+        <details><summary>Where can I see the pull odds?</summary><div class="d-body"><p>Every item is listed under Odds in the in-game Shop and on this site’s <a href="odds.html">odds page</a>. A single pull is free once a day.</p></div></details>
+        <details><summary>Can I get a refund?</summary><div class="d-body"><p>You can ask for a refund of unused coins within 7 days of buying them. See Payments and refunds in the <a href="terms-of-service.html">Terms of Service</a>.</p></div></details>
+        <details><summary>I want to delete my account</summary><div class="d-body"><p>You can do it any time in the game’s Settings. If you have already removed the app, see <a href="delete-account.html">how to delete your account</a>.</p></div></details></div>
       </div>
+      <p class="faq-more">Still need help? Write to <span class="mail">gullkeygames@gmail.com</span>. Telling us your phone model and what happened helps us answer faster.</p>
     </div>
   </div>
 </section>
